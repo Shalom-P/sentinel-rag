@@ -1,0 +1,9 @@
+# Core runtime — everything in this file is enough to run the FULL pipeline,
+# the API, the agent and the evaluation harness OFFLINE (no model downloads,
+# no external services, no API keys). See requirements-optional.txt to swap in
+# the production-grade components (Qdrant, sentence-transformers, hosted LLMs).
+numpy>=1.24
+pydantic>=2.5
+fastapi>=0.110
+uvicorn>=0.27
+httpx>=0.26

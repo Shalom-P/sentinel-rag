@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.Python
+
+# Tooling
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.DS_Store
+
+# Project data (generated at runtime — regenerated deterministically from a seed)
+data/events/
+data/index/
+data/eval/results.json
+data/eval/results.md
+
+# Local model / vector caches
+.qdrant/
+*.qdrant
+models/
+.cache/
+
+# Secrets / local config
+.env
+
+# Local editor / assistant config
+.claude/

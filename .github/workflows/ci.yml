@@ -1,0 +1,39 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install (offline stack only — no model downloads)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+          pip install -e .
+
+      - name: Lint (non-blocking)
+        run: ruff check src tests
+        continue-on-error: true
+
+      - name: Run tests
+        run: pytest -q
+
+      - name: Run evaluation harness (must succeed end-to-end)
+        run: |
+          python -m sentinel.cli generate
+          python -m sentinel.cli eval

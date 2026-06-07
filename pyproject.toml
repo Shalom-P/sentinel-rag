@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentinel-rag"
+version = "0.1.0"
+description = "Multimodal, agentic RAG over video-analytics events: hybrid retrieval, reranking, grounded generation with citations, and a measurable evaluation harness."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Shalom-P" }]
+keywords = [
+    "rag", "retrieval-augmented-generation", "vector-database", "qdrant",
+    "embeddings", "hybrid-search", "reranking", "llm", "agent", "react",
+    "computer-vision", "video-analytics", "multimodal", "ragas", "evaluation",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "numpy>=1.24",
+    "pydantic>=2.5",
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+    "httpx>=0.26",
+]
+
+[project.optional-dependencies]
+qdrant = ["qdrant-client>=1.7"]
+transformers = ["sentence-transformers>=2.5"]
+llm = ["openai>=1.12", "anthropic>=0.25"]
+eval = ["ragas>=0.1", "datasets>=2.16"]
+cv = ["ultralytics>=8.1", "opencv-python-headless>=4.9"]
+dev = ["pytest>=8.0", "ruff>=0.3"]
+
+[project.scripts]
+sentinel = "sentinel.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Shalom-P/sentinel-rag"
+Repository = "https://github.com/Shalom-P/sentinel-rag"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

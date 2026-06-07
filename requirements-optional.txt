@@ -1,0 +1,24 @@
+# Optional, production-grade backends. The system auto-detects these and falls
+# back to dependency-free implementations when they are absent, so the repo is
+# runnable by anyone who clones it while still exercising the "real" stack when
+# you install these.
+
+# --- Vector database (named vector store) ---------------------------------
+# Local mode needs no server: QdrantClient(path=...) or QdrantClient(":memory:")
+qdrant-client>=1.7
+
+# --- Embeddings + reranking (transformer models) --------------------------
+sentence-transformers>=2.5      # bi-encoder embeddings + CrossEncoder reranker
+
+# --- Hosted / local LLM providers -----------------------------------------
+openai>=1.12                    # OpenAI-compatible chat models
+anthropic>=0.25                 # Claude models
+# Ollama needs no SDK — it is called over its local HTTP API (stdlib only).
+
+# --- Evaluation -----------------------------------------------------------
+ragas>=0.1                      # optional: cross-check our self-contained metrics
+datasets>=2.16                  # required by ragas
+
+# --- Real computer-vision ingestion (the multimodal extension point) ------
+ultralytics>=8.1                # YOLO detection; pair with a tracker (ByteTrack)
+opencv-python-headless>=4.9     # frame decoding

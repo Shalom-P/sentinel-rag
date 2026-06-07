@@ -1,0 +1,213 @@
+[
+  {
+    "id": "ans-ppe-dock",
+    "question": "Summarize the PPE violations at the loading dock on 2026-06-03.",
+    "kind": "answer",
+    "relevant_filter": {"event_type": "ppe_violation", "zone": "loading_dock", "date": "2026-06-03"},
+    "should_answer": true,
+    "expected_facts": ["PPE violation", "loading dock"],
+    "reference_answer": "There were several PPE violations at the loading dock on 2026-06-03 where workers were missing required protective equipment."
+  },
+  {
+    "id": "ans-ppe-pack",
+    "question": "What PPE violations happened on the packaging line on 2026-06-05?",
+    "kind": "answer",
+    "relevant_filter": {"event_type": "ppe_violation", "zone": "packaging_line", "date": "2026-06-05"},
+    "should_answer": true,
+    "expected_facts": ["PPE violation", "packaging line"],
+    "reference_answer": "Multiple PPE violations were detected on the packaging line on 2026-06-05."
+  },
+  {
+    "id": "ans-ppe-aisle",
+    "question": "List PPE violations in the warehouse aisle on 2026-06-03.",
+    "kind": "answer",
+    "relevant_filter": {"event_type": "ppe_violation", "zone": "warehouse_aisle", "date": "2026-06-03"},
+    "should_answer": true,
+    "expected_facts": ["PPE violation", "warehouse aisle"],
+    "reference_answer": "Several PPE violations occurred in the warehouse aisle on 2026-06-03."
+  },
+  {
+    "id": "ans-nm-dock",
+    "question": "Show near-miss events at the loading dock on 2026-06-07.",
+    "kind": "answer",
+    "relevant_filter": {"event_type": "near_miss", "zone": "loading_dock", "date": "2026-06-07"},
+    "should_answer": true,
+    "expected_facts": ["near-miss", "loading dock"],
+    "reference_answer": "There were near-miss events between pedestrians and vehicles at the loading dock on 2026-06-07."
+  },
+  {
+    "id": "ans-nm-lane",
+    "question": "What near-miss events occurred in the forklift lane on 2026-06-05?",
+    "kind": "answer",
+    "relevant_filter": {"event_type": "near_miss", "zone": "forklift_lane", "date": "2026-06-05"},
+    "should_answer": true,
+    "expected_facts": ["near-miss", "forklift lane"],
+    "reference_answer": "Near-miss events were recorded in the forklift lane on 2026-06-05."
+  },
+  {
+    "id": "ans-ovr-yard",
+    "question": "List vehicle overspeed events in the yard on 2026-06-01.",
+    "kind": "answer",
+    "relevant_filter": {"event_type": "vehicle_overspeed", "zone": "yard", "date": "2026-06-01"},
+    "should_answer": true,
+    "expected_facts": ["vehicle overspeed", "yard"],
+    "reference_answer": "Vehicles were tracked exceeding the speed limit in the yard on 2026-06-01."
+  },
+  {
+    "id": "ans-ovr-lane",
+    "question": "Summarize vehicle overspeed events in the forklift lane on 2026-06-02.",
+    "kind": "answer",
+    "relevant_filter": {"event_type": "vehicle_overspeed", "zone": "forklift_lane", "date": "2026-06-02"},
+    "should_answer": true,
+    "expected_facts": ["vehicle overspeed", "forklift lane"],
+    "reference_answer": "Several overspeed events were detected in the forklift lane on 2026-06-02."
+  },
+  {
+    "id": "ans-intr-yard",
+    "question": "Show intrusion alerts in the yard on 2026-06-01.",
+    "kind": "answer",
+    "relevant_filter": {"event_type": "intrusion", "zone": "yard", "date": "2026-06-01"},
+    "should_answer": true,
+    "expected_facts": ["intrusion", "yard"],
+    "reference_answer": "Intrusion alerts were raised in the yard after hours on 2026-06-01."
+  },
+  {
+    "id": "ans-intr-gate",
+    "question": "What intrusions happened at the entrance gate on 2026-06-06?",
+    "kind": "answer",
+    "relevant_filter": {"event_type": "intrusion", "zone": "entrance_gate", "date": "2026-06-06"},
+    "should_answer": true,
+    "expected_facts": ["intrusion", "entrance gate"],
+    "reference_answer": "Intrusions were detected at the entrance gate on 2026-06-06."
+  },
+  {
+    "id": "ans-loit-gate",
+    "question": "Summarize loitering events at the entrance gate on 2026-06-01.",
+    "kind": "answer",
+    "relevant_filter": {"event_type": "loitering", "zone": "entrance_gate", "date": "2026-06-01"},
+    "should_answer": true,
+    "expected_facts": ["loitering", "entrance gate"],
+    "reference_answer": "Loitering was observed at the entrance gate on 2026-06-01."
+  },
+  {
+    "id": "ans-loit-yard",
+    "question": "List loitering events in the yard on 2026-06-07.",
+    "kind": "answer",
+    "relevant_filter": {"event_type": "loitering", "zone": "yard", "date": "2026-06-07"},
+    "should_answer": true,
+    "expected_facts": ["loitering", "yard"],
+    "reference_answer": "Loitering events were recorded in the yard on 2026-06-07."
+  },
+  {
+    "id": "ans-unatt-aisle",
+    "question": "Were there unattended object alerts in the warehouse aisle on 2026-06-07?",
+    "kind": "answer",
+    "relevant_filter": {"event_type": "unattended_object", "zone": "warehouse_aisle", "date": "2026-06-07"},
+    "should_answer": true,
+    "expected_facts": ["unattended object", "warehouse aisle"],
+    "reference_answer": "Unattended object alerts were raised in the warehouse aisle on 2026-06-07."
+  },
+  {
+    "id": "ans-queue-pack",
+    "question": "Summarize queue build-up on the packaging line on 2026-06-06.",
+    "kind": "answer",
+    "relevant_filter": {"event_type": "queue_buildup", "zone": "packaging_line", "date": "2026-06-06"},
+    "should_answer": true,
+    "expected_facts": ["queue build-up", "packaging line"],
+    "reference_answer": "Queue build-up above the threshold occurred on the packaging line on 2026-06-06."
+  },
+  {
+    "id": "ans-crit-nm",
+    "question": "Show critical near-miss events in the forklift lane.",
+    "kind": "answer",
+    "relevant_filter": {"event_type": "near_miss", "zone": "forklift_lane", "severity": "critical"},
+    "should_answer": true,
+    "expected_facts": ["near-miss", "critical", "forklift lane"],
+    "reference_answer": "Critical near-miss events with very close pedestrian-vehicle approaches occurred in the forklift lane."
+  },
+  {
+    "id": "idk-intr-pack",
+    "question": "Show intrusion alerts on the packaging line on 2026-06-03.",
+    "kind": "idk",
+    "relevant_filter": {"event_type": "intrusion", "zone": "packaging_line"},
+    "should_answer": false,
+    "notes": "Intrusions never occur on the packaging line — the system must abstain, not hallucinate."
+  },
+  {
+    "id": "idk-ppe-yard",
+    "question": "Summarize PPE violations in the yard on 2026-06-02.",
+    "kind": "idk",
+    "relevant_filter": {"event_type": "ppe_violation", "zone": "yard"},
+    "should_answer": false,
+    "notes": "No PPE-violation detection runs in the yard zone."
+  },
+  {
+    "id": "idk-nm-gate",
+    "question": "What near-miss events happened at the entrance gate on 2026-06-04?",
+    "kind": "idk",
+    "relevant_filter": {"event_type": "near_miss", "zone": "entrance_gate"},
+    "should_answer": false,
+    "notes": "No vehicle/pedestrian near-miss zone at the entrance gate."
+  },
+  {
+    "id": "idk-queue-lane",
+    "question": "List queue build-up events in the forklift lane on 2026-06-05.",
+    "kind": "idk",
+    "relevant_filter": {"event_type": "queue_buildup", "zone": "forklift_lane"},
+    "should_answer": false,
+    "notes": "Queue build-up is not monitored in the forklift lane."
+  },
+  {
+    "id": "idk-ovr-dock",
+    "question": "Were there vehicle overspeed events at the loading dock on 2026-06-01?",
+    "kind": "idk",
+    "relevant_filter": {"event_type": "vehicle_overspeed", "zone": "loading_dock"},
+    "should_answer": false,
+    "notes": "Speed monitoring is not configured for the loading dock."
+  },
+  {
+    "id": "agg-ppe-dock",
+    "question": "How many PPE violations were there at the loading dock on 2026-06-03?",
+    "kind": "aggregate",
+    "relevant_filter": {"event_type": "ppe_violation", "zone": "loading_dock", "date": "2026-06-03"},
+    "should_answer": true,
+    "expected_tool": "count_events",
+    "expected_facts": ["PPE violation", "loading dock"]
+  },
+  {
+    "id": "agg-nm-lane",
+    "question": "How many near-miss events happened in the forklift lane on 2026-06-05?",
+    "kind": "aggregate",
+    "relevant_filter": {"event_type": "near_miss", "zone": "forklift_lane", "date": "2026-06-05"},
+    "should_answer": true,
+    "expected_tool": "count_events",
+    "expected_facts": ["near-miss", "forklift lane"]
+  },
+  {
+    "id": "agg-ovr-yard",
+    "question": "What is the total number of vehicle overspeed events in the yard on 2026-06-01?",
+    "kind": "aggregate",
+    "relevant_filter": {"event_type": "vehicle_overspeed", "zone": "yard", "date": "2026-06-01"},
+    "should_answer": true,
+    "expected_tool": "count_events",
+    "expected_facts": ["vehicle overspeed", "yard"]
+  },
+  {
+    "id": "agg-intr-gate",
+    "question": "How many intrusion alerts occurred at the entrance gate on 2026-06-06?",
+    "kind": "aggregate",
+    "relevant_filter": {"event_type": "intrusion", "zone": "entrance_gate", "date": "2026-06-06"},
+    "should_answer": true,
+    "expected_tool": "count_events",
+    "expected_facts": ["intrusion", "entrance gate"]
+  },
+  {
+    "id": "agg-ppe-aisle",
+    "question": "Count the PPE violations in the warehouse aisle on 2026-06-03.",
+    "kind": "aggregate",
+    "relevant_filter": {"event_type": "ppe_violation", "zone": "warehouse_aisle", "date": "2026-06-03"},
+    "should_answer": true,
+    "expected_tool": "count_events",
+    "expected_facts": ["PPE violation", "warehouse aisle"]
+  }
+]

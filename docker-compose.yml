@@ -1,0 +1,30 @@
+# Brings up Sentinel-RAG wired to a *real* Qdrant vector database.
+#
+#   docker compose up --build
+#   curl localhost:8000/health
+#
+# To also use a local LLM, run Ollama on the host and uncomment the ollama
+# settings below (point SENTINEL_OLLAMA_URL at host.docker.internal).
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      SENTINEL_VECTOR_BACKEND: qdrant
+      SENTINEL_QDRANT_URL: http://qdrant:6333
+      # SENTINEL_LLM_PROVIDER: ollama
+      # SENTINEL_OLLAMA_URL: http://host.docker.internal:11434
+      # SENTINEL_LLM_MODEL: llama3.1
+    depends_on:
+      - qdrant
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+
+volumes:
+  qdrant_storage:
