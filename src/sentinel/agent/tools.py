@@ -32,8 +32,8 @@ class CountEventsTool(Tool):
         self._pipeline = pipeline
 
     def run(self, filters: Dict[str, Any] = None) -> int:
-        filters = filters or {}
-        return sum(1 for ch in self._pipeline.chunks if matches(ch.metadata, filters))
+        # Single source of truth for counting lives on the pipeline.
+        return self._pipeline.count(filters or {})
 
 
 class BreakdownTool(Tool):

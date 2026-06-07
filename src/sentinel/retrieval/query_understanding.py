@@ -11,6 +11,7 @@ LLM, but the interface would be identical.
 from __future__ import annotations
 
 import re
+from functools import lru_cache
 from typing import Any, Dict, Optional
 
 from ..config import Settings, get_settings
@@ -67,10 +68,15 @@ _DATE_RE = re.compile(r"\b(20\d{2}-\d{2}-\d{2})\b")
 _DOW = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
 
 
+@lru_cache(maxsize=512)
+def _pattern(phrase: str) -> "re.Pattern":
+    return re.compile(r"\b" + re.escape(phrase))
+
+
 def _mentions(phrase: str, text: str) -> bool:
     """Match ``phrase`` at a word start (so 'ppe' does NOT match 'happened', but
-    'loiter' still matches 'loitering')."""
-    return re.search(r"\b" + re.escape(phrase), text) is not None
+    'loiter' still matches 'loitering'). Patterns are compiled once and cached."""
+    return _pattern(phrase).search(text) is not None
 
 
 def _day_to_date_map(settings: Settings) -> Dict[str, str]:

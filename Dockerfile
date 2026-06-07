@@ -4,7 +4,11 @@ FROM python:3.11-slim
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
-    PIP_NO_CACHE_DIR=1
+    PIP_NO_CACHE_DIR=1 \
+    SENTINEL_DATA_DIR=/app/data
+# ^ data lives outside the package, so a non-editable install can't infer its
+#   location from __file__. Pin it to the copied /app/data so `sentinel eval`
+#   and /eval/summary work in-container.
 
 WORKDIR /app
 

@@ -1,7 +1,19 @@
 from __future__ import annotations
 
+import pytest
+
+from sentinel.filters import matches
 from sentinel.retrieval.fusion import fuse_and_rank, reciprocal_rank_fusion
 from sentinel.retrieval.query_understanding import infer_filters
+
+
+def test_malformed_filter_operands_do_not_raise():
+    # A bad operand must degrade to "no match", never crash retrieval/the API.
+    assert matches({"event_type": "intrusion"}, {"event_type": {"$in": 5}}) is False
+    assert matches({"objects": ["person"]}, {"objects": {"$contains_any": 7}}) is False
+    # Unknown operators are still a programming error and surface loudly.
+    with pytest.raises(ValueError):
+        matches({"x": 1}, {"x": {"$wat": 1}})
 
 
 def test_infer_filters_extracts_zone_event_and_date(settings):

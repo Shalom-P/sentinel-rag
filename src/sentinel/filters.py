@@ -19,28 +19,31 @@ from __future__ import annotations
 from typing import Any, Dict
 
 
+_OPS = {
+    "$eq": lambda v, t: v == t,
+    "$ne": lambda v, t: v != t,
+    "$in": lambda v, t: v in t,
+    "$nin": lambda v, t: v not in t,
+    "$gte": lambda v, t: v is not None and v >= t,
+    "$lte": lambda v, t: v is not None and v <= t,
+    "$gt": lambda v, t: v is not None and v > t,
+    "$lt": lambda v, t: v is not None and v < t,
+    "$contains": lambda v, t: isinstance(v, (list, tuple)) and t in v,
+    "$contains_any": lambda v, t: isinstance(v, (list, tuple)) and bool(set(v) & set(t)),
+}
+
+
 def _cmp(op: str, val: Any, target: Any) -> bool:
-    if op == "$eq":
-        return val == target
-    if op == "$ne":
-        return val != target
-    if op == "$in":
-        return val in target
-    if op == "$nin":
-        return val not in target
-    if op == "$gte":
-        return val is not None and val >= target
-    if op == "$lte":
-        return val is not None and val <= target
-    if op == "$gt":
-        return val is not None and val > target
-    if op == "$lt":
-        return val is not None and val < target
-    if op == "$contains":
-        return isinstance(val, (list, tuple)) and target in val
-    if op == "$contains_any":
-        return isinstance(val, (list, tuple)) and bool(set(val) & set(target))
-    raise ValueError(f"Unknown filter operator: {op}")
+    try:
+        fn = _OPS[op]
+    except KeyError:
+        raise ValueError(f"Unknown filter operator: {op}")
+    # A malformed operand (e.g. {"$in": 5}) must not crash retrieval — treat it
+    # as "no match" rather than raising a 500 up through the API.
+    try:
+        return bool(fn(val, target))
+    except TypeError:
+        return False
 
 
 def matches(metadata: Dict[str, Any], filt: Dict[str, Any]) -> bool:

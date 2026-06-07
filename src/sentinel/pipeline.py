@@ -24,6 +24,7 @@ from .index.bm25 import BM25Index
 from .ingestion.chunking import chunk_events
 from .ingestion.cv_pipeline import load_events
 from .retrieval.query_understanding import infer_filters
+from .retrieval.rerank import make_reranker
 from .retrieval.retriever import Retriever
 from .schemas import Answer, Chunk, Event
 from .vectorstore import make_vector_store
@@ -94,7 +95,7 @@ class RAGPipeline:
         store.upsert(records)
 
         bm25 = BM25Index(k1=settings.bm25_k1, b=settings.bm25_b).fit(ids, texts)
-        reranker = make_reranker_for(settings, bm25)
+        reranker = make_reranker(settings, idf=bm25.idf)
         generator = GroundedGenerator(settings, llm=make_llm(settings))
 
         return cls(settings, events, chunks, embedder, store, bm25, reranker, generator)
@@ -160,10 +161,3 @@ class RAGPipeline:
             "generator": (self.generator.llm.name if self.generator.llm else "extractive"),
             **self.settings.describe(),
         }
-
-
-def make_reranker_for(settings: Settings, bm25: BM25Index):
-    # Imported here to keep the module import graph shallow.
-    from .retrieval.rerank import make_reranker
-
-    return make_reranker(settings, idf=bm25.idf)

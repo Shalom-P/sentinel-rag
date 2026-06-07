@@ -14,6 +14,7 @@ and tests can inject a prebuilt pipeline.
 from __future__ import annotations
 
 import json
+import threading
 from typing import Any, Dict, Optional
 
 from fastapi import FastAPI, HTTPException
@@ -24,12 +25,17 @@ from ..pipeline import RAGPipeline
 from ..schemas import Answer
 
 _PIPELINE: Optional[RAGPipeline] = None
+_PIPELINE_LOCK = threading.Lock()
 
 
 def get_pipeline() -> RAGPipeline:
+    # Double-checked locking: FastAPI runs sync routes in a threadpool, so two
+    # concurrent first requests must not each build (and index) a pipeline.
     global _PIPELINE
     if _PIPELINE is None:
-        _PIPELINE = RAGPipeline.build(get_settings())
+        with _PIPELINE_LOCK:
+            if _PIPELINE is None:
+                _PIPELINE = RAGPipeline.build(get_settings())
     return _PIPELINE
 
 

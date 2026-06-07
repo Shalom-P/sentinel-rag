@@ -40,3 +40,10 @@ def test_count_endpoint(client):
     r = client.post("/events/count", json={"filters": {"event_type": "intrusion", "zone": "yard"}})
     assert r.status_code == 200
     assert r.json()["count"] > 0
+
+
+def test_count_endpoint_handles_malformed_filter(client):
+    # A malformed operand must return 200 with count 0, not a 500.
+    r = client.post("/events/count", json={"filters": {"event_type": {"$in": 5}}})
+    assert r.status_code == 200
+    assert r.json()["count"] == 0
